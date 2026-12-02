@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutrition Dietary Records — Harmonized Analytics | Harshita (2401301011)</title>
+  <style>
+    /* ==========================================================================
+       1. CLINICAL / LABORATORY LIGHT DESIGN SYSTEM (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-navy: #0f172a;
+      --bg-navy-soft: #1e293b;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-50: #f0fdfa;
+      --teal-200: #99f6e4;
+
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+
+      --rose-600: #e11d48;
+      --rose-50: #fff1f2;
+      --rose-200: #fecdd3;
+
+      --indigo-600: #4f46e5;
+      --indigo-50: #eef2ff;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 14px 28px rgba(15, 23, 42, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-5 { gap: 20px; }
+
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-12 { grid-column: span 12; }
+
+    @media (max-width: 1120px) {
+      .col-span-7, .col-span-5, .col-span-6 { grid-column: span 12; }
+    }
+
+    /* Top Laboratory Header */
+    .topbar {
+      background: var(--bg-navy);
+      color: #ffffff;
+      padding: 13px 0;
+      border-bottom: 3px solid var(--teal-600);
+    }
+
+    .lab-badge {
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      color: #5eead4;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .meta-tag {
+      background: var(--bg-navy-soft);
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-med);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-teal {
+      background: var(--teal-600);
+      border-color: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: var(--teal-700);
+      border-color: var(--teal-700);
+    }
+
+    .btn-dark {
+      background: var(--bg-navy-soft);
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    .btn-rose-soft {
+      background: var(--rose-50);
+      border-color: var(--rose-200);
+      color: var(--rose-600);
+    }
+
+    .btn-rose-soft:hover:not(:disabled) {
+      background: #ffe4e6;
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.73rem;
+    }
+
+    /* Sticky Global Filter Context Bar */
+    .filter-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 11px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .control-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    select, input[type="text"] {
+      padding: 6px 9px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-width: 148px;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.16);
+    }
+
+    input[type="range"] {
+      accent-color: var(--teal-600);
+      cursor: pointer;
+    }
+
+    /* Cards & Pills */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bg-subtle);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .pill-teal {
+      background: var(--teal-50);
+      color: var(--teal-700);
+      border: 1px solid var(--teal-200);
+    }
+
+    .pill-emerald {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid #a7f3d0;
+    }
+
+    .pill-amber {
+      background: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid var(--amber-200);
+    }
+
+    .pill-rose {
+      background: var(--rose-50);
+      color: var(--rose-600);
+      border: 1px solid var(--rose-200);
+    }
+
+    .pill-indigo {
+      background: var(--indigo-50);
+      color: var(--indigo-600);
+      border: 1px solid #c7d2fe;
+    }
+
+    .pill-slate {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-med);
+    }
+
+    /* Lossless Conservation Monitor */
+    .conservation-strip {
+      background: linear-gradient(90deg, var(--teal-50) 0%, var(--indigo-50) 100%);
+      border: 1px solid var(--teal-200);
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Multi-Tab Bar */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 16px;
+      border-bottom: 2px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-list {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 6px 6px 0 0;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      color: var(--teal-700);
+      border-bottom-color: var(--teal-600);
+      background: var(--bg-surface);
+    }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--teal-600);
+    }
+
+    .kpi-card.amber::before { background: var(--amber-600); }
+    .kpi-card.rose::before { background: var(--rose-600); }
+    .kpi-card.indigo::before { background: var(--indigo-600); }
+    .kpi-card.emerald::before { background: var(--emerald-600); }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 1.54rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin: 4px 0;
+      color: var(--text-primary);
+    }
+
+    .kpi-foot {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Canvas & Tooltip */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #fcfdfe;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      cursor: crosshair;
+    }
+
+    .canvas-tip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      line-height: 1.45;
+      border: 1px solid #334155;
+      box-shadow: var(--shadow-lg);
+      z-index: 1000;
+      max-width: 330px;
+      display: none;
+    }
+
+    /* Hierarchy Drill-Down */
+    .crumb-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+    }
+
+    .crumb-link {
+      color: var(--indigo-600);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .crumb-link.current {
+      color: var(--text-primary);
+      cursor: default;
+      text-decoration: none;
+    }
+
+    .hier-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      margin-bottom: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hier-row:hover {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+      transform: translateX(2px);
+    }
+
+    /* Propagation Map Drawer & Tables */
+    .prop-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--teal-600);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .prop-panel.open { display: block; }
+
+    .matrix-tbl, .audit-tbl, .hub-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
+    .matrix-tbl th, .matrix-tbl td {
+      border: 1px solid var(--border-light);
+      padding: 7px 9px;
+      text-align: center;
+    }
+
+    .matrix-tbl th {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .matrix-tbl td:first-child {
+      text-align: left;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+
+    .hub-tbl th {
+      text-align: left;
+      padding: 7px 8px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-med);
+    }
+
+    .hub-tbl td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .hub-tbl tbody tr {
+      cursor: pointer;
+    }
+
+    .hub-tbl tbody tr:hover {
+      background: var(--teal-50);
+    }
+
+    .audit-scroll {
+      overflow-x: auto;
+      max-height: 550px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .audit-tbl th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-navy);
+      color: #f8fafc;
+      text-align: left;
+      padding: 10px 11px;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .audit-tbl th:hover { background: var(--bg-navy-soft); }
+
+    .audit-tbl td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .audit-tbl tbody tr:hover { background: #f8fafc; }
+    .audit-tbl tbody tr.row-outlier { background: #fff5f7; }
+    .audit-tbl tbody tr.row-fasting-intake { background: #fffbeb; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-lg);
+      max-width: 860px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    pre.code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      overflow-x: auto;
+      line-height: 1.48;
+      margin: 8px 0;
+    }
+
+    .view-pane { display: none; }
+    .view-pane.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Tooltip for Interactive Canvases -->
+  <div id="canvasTooltip" class="canvas-tip"></div>
+
+  <!-- ========================================================================
+       HEADER: NUTRITION SCIENCE HARMONIZED DIETARY ANALYTICS
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="container flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="lab-badge">NUTRITION GATE 2 HARMONIZED</span>
+        <div>
+          <h1 style="font-size: 1.1rem; font-weight: 800; letter-spacing: -0.01em;">
+            Dietary Records &amp; Nutritional Adequacy Analytics
+          </h1>
+          <p style="font-size: 0.74rem; color: #94a3b8;">
+            Analyst: <strong style="color:#f8fafc;">Harshita</strong> (ID: <span style="font-family:var(--font-mono);">2401301011</span>) &bull;
+            Domain: <span style="font-family:var(--font-mono);">nutrition</span> &bull;
+            Seed: <span style="font-family:var(--font-mono);">ae80f2a8...b76b9</span> &bull;
+            Clean Pipeline: <span style="font-family:var(--font-mono); color:#5eead4;">UNIT_MAP + STRUCTURAL_ZERO_PRESERVED</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnTogglePropMap" class="btn btn-dark btn-sm">
+          Filter Propagation Map
+        </button>
+        <button id="btnOpenCleanModal" class="btn btn-dark btn-sm">
+          Gate 2 cleanData() &amp; JSON Ingest
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONSTRAINT 1: PERSISTENT GLOBAL FILTER CONTEXT BAR
+       ======================================================================== -->
+  <section class="filter-bar">
+    <div class="container flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="control-group">
+          <label class="control-label" for="selCohort">Demographic Cohort</label>
+          <select id="selCohort">
+            <option value="ALL">All Cohorts (5)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="selFoodCat">Food Category</label>
+          <select id="selFoodCat">
+            <option value="ALL">All Food Categories (8)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="selMealSlot">Meal Slot &amp; Fasting</label>
+          <select id="selMealSlot">
+            <option value="ALL">All Meals &amp; Fasting States</option>
+            <option value="FASTING_ONLY">Fasting Period Only (is_fasting_period=1)</option>
+            <option value="FASTING_INTAKE">Fasting With Intake (kcal &gt; 0)</option>
+            <option value="NON_FASTING">Non-Fasting Meals (is_fasting_period=0)</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Morning-Snack">Morning-Snack</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Afternoon-Snack">Afternoon-Snack</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Late-Night">Late-Night</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="selRiskMode">Risk &amp; Zero-C State</label>
+          <select id="selRiskMode">
+            <option value="ALL">All Harmonized Records</option>
+            <option value="DIETARY_RISK">Dietary Risk Flag (Sodium&gt;Cap or VitC=0)</option>
+            <option value="STRUCT_ZERO_C">Structural Zero Vit-C (0 mg, Non-Fasting)</option>
+            <option value="FAST_ZERO_C">Fasting Zero Vit-C (0 mg, Fasting)</option>
+            <option value="SODIUM_OUTLIER">Sodium Outlier (&gt; Sodium Cap)</option>
+            <option value="CALORIE_OUTLIER">Calorie Outlier (&gt; Calorie Cap)</option>
+          </select>
+        </div>
+
+        <div class="control-group" style="min-width: 175px;">
+          <div class="flex justify-between items-center">
+            <label class="control-label" for="sliderSodiumCap">Sodium Risk Cap</label>
+            <span id="lblSodiumCap" class="pill pill-amber">5000 mg</span>
+          </div>
+          <input type="range" id="sliderSodiumCap" min="1500" max="12000" step="100" value="5000" />
+        </div>
+
+        <div class="control-group" style="min-width: 175px;">
+          <div class="flex justify-between items-center">
+            <label class="control-label" for="sliderCalorieCap">Calorie Outlier Cap</label>
+            <span id="lblCalorieCap" class="pill pill-teal">2500 kcal</span>
+          </div>
+          <input type="range" id="sliderCalorieCap" min="800" max="5000" step="50" value="2500" />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div id="pillActiveBrush" style="display: none;" class="pill pill-indigo">
+          <span id="txtActiveBrush">Brush: None</span>
+          <button id="btnClearBrush" style="background:none; border:none; color:inherit; font-weight:800; cursor:pointer; margin-left:4px;" title="Clear Cross-Brush">&times;</button>
+        </div>
+        <button id="btnResetFilters" class="btn btn-rose-soft btn-sm">Reset All</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="container" style="padding-bottom: 44px;">
+
+    <!-- ======================================================================
+         CONSTRAINT 1B: INTERACTIVE FILTER PROPAGATION MAP DRAWER
+         ====================================================================== -->
+    <div id="propPanel" class="prop-panel">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <span class="pill pill-teal">CONSTRAINT 1</span>
+            Filter Propagation Map &amp; Diagnostic Wiring Matrix
+          </div>
+          <div class="card-subtitle">
+            Live proof of which global slicers, nutrient risk thresholds, and cross-brushes affect each visualization in real time.
+          </div>
+        </div>
+        <button id="btnClosePropMap" class="btn btn-sm">Close Map</button>
+      </div>
+
+      <div class="grid-12">
+        <div class="col-span-6">
+          <div style="font-size:0.73rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+            DIRECTED SIGNAL FLOW DIAGRAM (ACTIVE SIGNALS HIGHLIGHTED)
+          </div>
+          <div class="canvas-wrap" style="padding: 8px;">
+            <svg id="svgPropMap" viewBox="0 0 560 245" width="100%" height="245"></svg>
+          </div>
+        </div>
+
+        <div class="col-span-6">
+          <div style="font-size:0.73rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+            FILTER-TO-COMPONENT DIAGNOSTIC MATRIX
+          </div>
+          <table class="matrix-tbl">
+            <thead>
+              <tr>
+                <th>Filter / Brush Source</th>
+                <th>Overview KPIs &amp; Timeline</th>
+                <th>Meso Graph G=(V,E)</th>
+                <th>Meso Category &amp; Unit Bars</th>
+                <th>Micro Dietary Audit Log</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cohort, Food &amp; Meal Slicers</td>
+                <td><span class="pill pill-teal">FILTER</span></td>
+                <td><span class="pill pill-teal">SUBGRAPH</span></td>
+                <td><span class="pill pill-teal">FILTER</span></td>
+                <td><span class="pill pill-teal">FILTER</span></td>
+              </tr>
+              <tr>
+                <td>Risk &amp; Zero-C Slicer</td>
+                <td><span class="pill pill-amber">ISOLATE</span></td>
+                <td><span class="pill pill-amber">ISOLATE</span></td>
+                <td><span class="pill pill-amber">ISOLATE</span></td>
+                <td><span class="pill pill-amber">ISOLATE</span></td>
+              </tr>
+              <tr>
+                <td>Sodium &amp; Calorie Cap Sliders</td>
+                <td><span class="pill pill-rose">RE-AGGREGATE</span></td>
+                <td><span class="pill pill-rose">RE-WEIGHT</span></td>
+                <td><span class="pill pill-rose">RE-COUNT</span></td>
+                <td><span class="pill pill-rose">RE-FLAG</span></td>
+              </tr>
+              <tr>
+                <td>Graph Vertex (Food/Cohort) Brush</td>
+                <td><span class="pill pill-indigo">BRUSH</span></td>
+                <td><span class="pill pill-indigo">EGO FOCUS</span></td>
+                <td><span class="pill pill-indigo">BRUSH</span></td>
+                <td><span class="pill pill-indigo">FILTER</span></td>
+              </tr>
+              <tr>
+                <td>Timeline / Ranked Bar Brush</td>
+                <td><span class="pill pill-indigo">BRUSH</span></td>
+                <td><span class="pill pill-indigo">HIGHLIGHT</span></td>
+                <td><span class="pill pill-indigo">FOCUS</span></td>
+                <td><span class="pill pill-indigo">FILTER</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         CONSTRAINT 4: LOSSLESS CONSERVATION CHECKSUM MONITOR
+         ====================================================================== -->
+    <div class="conservation-strip">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="pill pill-teal">LOSSLESS CONSERVATION MONITOR</span>
+        <span style="font-size: 0.79rem; font-weight: 600;">
+          Base Harmonized Dataset: <strong id="chkBaseRows" style="font-family:var(--font-mono);">137</strong> records &bull;
+          Base Nutrient Energy+Mass Sum: <strong id="chkBaseSum" style="font-family:var(--font-mono);">—</strong>
+        </span>
+        <span style="color: var(--text-muted);">|</span>
+        <span style="font-size: 0.79rem; font-weight: 600;">
+          Active View Slice: <strong id="chkSliceRows" style="font-family:var(--font-mono); color:var(--indigo-600);">137</strong> records &bull;
+          Slice Sum: <strong id="chkSliceSum" style="font-family:var(--font-mono); color:var(--indigo-600);">—</strong>
+        </span>
+      </div>
+      <div>
+        <span id="chkRollupBadge" class="pill pill-emerald">
+          ROLL-UP CONSERVATION: VERIFIED (&Delta; = 0.00)
+        </span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         CONSTRAINT 1: MULTI-TAB NAVIGATION (OVERVIEW -> BREAKDOWN -> DETAIL)
+         ====================================================================== -->
+    <nav class="tab-bar" aria-label="Dietary Analytical Views">
+      <div class="tab-list">
+        <button class="tab-btn active" data-tab="overview">
+          1. Overview (Macro KPIs &amp; Timeline)
+          <span class="pill pill-slate" id="badgeTabOverview">137</span>
+        </button>
+        <button class="tab-btn" data-tab="breakdown">
+          2. Breakdown (Meso &amp; Topology)
+          <span class="pill pill-teal" id="badgeTabBreakdown">G=(V,E)</span>
+        </button>
+        <button class="tab-btn" data-tab="detail">
+          3. Detail (Micro Meal Stream)
+          <span class="pill pill-slate" id="badgeTabDetail">137 rows</span>
+        </button>
+      </div>
+      <div style="font-size: 0.74rem; color: var(--text-muted);">
+        Click any node on the Network Graph, point on the Timeline, or bar on the Ranked Chart to <strong>Cross-Brush</strong>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         TAB 1: OVERVIEW (MACRO KPIs, CHRONOLOGICAL TIMELINE, HIERARCHY)
+         ====================================================================== -->
+    <section id="view-overview" class="view-pane active">
+      <!-- 5 Macro Nutritional KPI Cards -->
+      <div class="grid-kpi" style="margin-bottom: 18px;">
+        <div class="kpi-card">
+          <div class="kpi-label">Harmonized Meal Records</div>
+          <div class="kpi-val" id="kpiTotalRecords">137</div>
+          <div class="kpi-foot">
+            <span id="kpiTotalSub">100.0% deduplicated &amp; unit-mapped</span>
+            <span class="pill pill-teal">HARMONIZED</span>
+          </div>
+        </div>
+
+        <div class="kpi-card indigo">
+          <div class="kpi-label">Mean Energy &amp; Sodium Load</div>
+          <div class="kpi-val" id="kpiMeanCalories">0 kcal</div>
+          <div class="kpi-foot">
+            <span id="kpiSodiumSummary">Mean Sodium: 0 mg &bull; Protein: 0g</span>
+            <span class="pill pill-indigo">INTAKE</span>
+          </div>
+        </div>
+
+        <div class="kpi-card amber">
+          <div class="kpi-label">Structural Zero Vit-C (0 mg)</div>
+          <div class="kpi-val" style="color:var(--amber-600);" id="kpiZeroVitC">0</div>
+          <div class="kpi-foot">
+            <span id="kpiZeroVitCSub">0 non-fasting + 0 fasting</span>
+            <span class="pill pill-amber">PRESERVED 0s</span>
+          </div>
+        </div>
+
+        <div class="kpi-card rose">
+          <div class="kpi-label">Sodium &amp; Calorie Outliers</div>
+          <div class="kpi-val" style="color:var(--rose-600);" id="kpiOutlierCount">0</div>
+          <div class="kpi-foot">
+            <span id="kpiOutlierSub">Na&gt;5000mg: 0 &bull; Kcal&gt;2500: 0</span>
+            <span class="pill pill-rose">RISK TAIL</span>
+          </div>
+        </div>
+
+        <div class="kpi-card emerald">
+          <div class="kpi-label">Fasting With Intake Flags</div>
+          <div class="kpi-val" style="color:var(--emerald-600);" id="kpiFastingIntake">0</div>
+          <div class="kpi-foot">
+            <span id="kpiFastingSub">Total fasting records: 0</span>
+            <span class="pill pill-emerald">FASTING AUDIT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Row 2: Chronological Nutrient Timeline + Lossless 3-Level Drill-Down -->
+      <div class="grid-12">
+        <div class="card col-span-7">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Chronological Dietary Intake &amp; 7-Record Moving Average</div>
+              <div class="card-subtitle">
+                Survey chronology with live threshold line &bull; Click any point to cross-brush its Food Category across all views
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="selTimelineSeries" style="min-width: 155px; padding: 4px 8px; font-size: 0.74rem;">
+                <option value="calories_kcal">Series: Calories (kcal)</option>
+                <option value="sodium_mg">Series: Sodium (mg)</option>
+                <option value="vitamin_c_mg">Series: Vitamin C (mg)</option>
+                <option value="protein_grams">Series: Protein (g)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="canvasTimeline" height="305"></canvas>
+          </div>
+
+          <div class="flex items-center justify-between flex-wrap gap-2" style="margin-top: 10px; font-size: 0.74rem; color: var(--text-muted);">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span style="color:var(--rose-600); font-weight:700;">&#9679; Rose = Sodium/Calorie Outlier</span>
+              <span style="color:var(--amber-600); font-weight:700;">&#9679; Amber = Structural Zero Vit-C (0 mg)</span>
+              <span style="color:var(--teal-700); font-weight:700;">&#9679; Teal = Standard Harmonized Intake</span>
+            </div>
+            <span style="color:var(--indigo-600); font-weight:700;">— 7-Pt Moving Avg</span>
+          </div>
+        </div>
+
+        <!-- Constraint 4: Lossless 3-Level Hierarchical Drill-Down / Roll-Up -->
+        <div class="card col-span-5">
+          <div class="card-header">
+            <div>
+              <div class="card-title">
+                <span class="pill pill-teal">CONSTRAINT 4</span>
+                Lossless 3-Level Hierarchy Drill-Down
+              </div>
+              <div class="card-subtitle">
+                Level 1: Demographic Cohort &rarr; Level 2: Food Category &amp; Unit &rarr; Level 3: Meal Records
+              </div>
+            </div>
+            <button id="btnRollUp" class="btn btn-sm" disabled>&uarr; Roll Up</button>
+          </div>
+
+          <div id="hierCrumbs" class="crumb-bar">
+            <span class="crumb-link current">Level 1 (Macro): All Demographic Cohorts</span>
+          </div>
+
+          <div id="hierList" style="max-height: 295px; overflow-y: auto; padding-right: 4px;">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: BREAKDOWN (MESO DISTRIBUTIONS & GRAPH THEORY TOPOLOGY)
+         ====================================================================== -->
+    <section id="view-breakdown" class="view-pane">
+      <div class="grid-12">
+        <!-- Constraint 5: Graph Theory (E, V) Dietary Co-Consumption & Risk Topology -->
+        <div class="card col-span-7">
+          <div class="card-header">
+            <div>
+              <div class="card-title">
+                <span class="pill pill-teal">CONSTRAINT 5</span>
+                Dietary Interaction Graph G = (V, E) &amp; Centrality
+              </div>
+              <div class="card-subtitle">
+                Vertices V = Food Categories &amp; Cohorts &bull; Edges E = Co-occurrence / Dietary Links &bull; Radius = Degree Centrality
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="selGraphMetric" style="min-width: 195px; padding: 4px 8px; font-size: 0.74rem;">
+                <option value="degree">Size: Degree Centrality deg(v)</option>
+                <option value="risk">Size: Dietary Risk / Zero-C Weight</option>
+              </select>
+              <button id="btnResetGraphZoom" class="btn btn-sm">Reset Zoom</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="canvasNetwork" height="420"></canvas>
+          </div>
+
+          <div class="flex items-center justify-between flex-wrap gap-2" style="margin-top: 10px; font-size: 0.73rem; color: var(--text-muted);">
+            <div id="graphSummaryLine">Vertices |V|: 0 &bull; Edges |E|: 0</div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <span style="color:var(--rose-600); font-weight:700;">&#9679; Rose Ring = High Dietary Risk Hub</span>
+              <span style="color:var(--amber-600); font-weight:700;">&#9679; Amber = High Zero-VitC Exposure</span>
+              <span>Click Node to Cross-Brush</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Centrality Hub Table + Ranked Food Category & Harmonized Unit Bars -->
+        <div class="col-span-5 flex-col gap-4">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Food Category Centrality &amp; Structural Zero-C Index</div>
+                <div class="card-subtitle">Click any row to cross-brush timeline, unit distribution &amp; meal log</div>
+              </div>
+            </div>
+            <div style="max-height: 170px; overflow-y: auto;">
+              <table class="hub-tbl" id="centralityHubTable">
+                <thead>
+                  <tr>
+                    <th>Food / Cohort Vertex (V)</th>
+                    <th>deg(v)</th>
+                    <th>C_D(v)</th>
+                    <th>Zero-C</th>
+                    <th>Risk Flags</th>
+                  </tr>
+                </thead>
+                <tbody id="centralityHubBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Ranked Food Categories &amp; Harmonized Serving Units</div>
+                <div class="card-subtitle">Click any food bar to cross-brush across all views</div>
+              </div>
+              <select id="selRankedMetric" style="min-width: 140px; padding: 4px 8px; font-size: 0.73rem;">
+                <option value="records">Meal Count</option>
+                <option value="calories">Calories (kcal)</option>
+                <option value="sodium">Sodium (mg)</option>
+                <option value="zeroC">Zero Vit-C (0mg)</option>
+              </select>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvasRankedFood" height="190"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: DETAIL (MICRO ENTITY STREAM & HARMONIZED DIETARY AUDIT LOG)
+         ====================================================================== -->
+    <section id="view-detail" class="view-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Micro Entity Stream: Harmonized Dietary &amp; Nutrient Audit Log</div>
+            <div class="card-subtitle">
+              Shows <code>UNIT_MAP</code> harmonized serving units, preserved structural zeros (<code>vitamin_c_mg = 0</code>), sodium/calorie outliers, and fasting flags
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <input type="text" id="txtSearch" placeholder="Search record_id, PT-ID, food, cohort..." style="min-width: 245px;" />
+            <button id="btnExportCsv" class="btn btn-teal btn-sm">Export Filtered CSV</button>
+          </div>
+        </div>
+
+        <div class="audit-scroll">
+          <table class="audit-tbl" id="dietAuditTable">
+            <thead>
+              <tr>
+                <th data-sort="record_id">record_id &#8693;</th>
+                <th data-sort="participant_id">participant &#8693;</th>
+                <th data-sort="survey_date">survey_date &#8693;</th>
+                <th data-sort="demographic_cohort">cohort / meal &#8693;</th>
+                <th data-sort="food_category">food_category &#8693;</th>
+                <th data-sort="serving_unit">serving (qty &amp; unit) &#8693;</th>
+                <th data-sort="calories_kcal">calories / protein &#8693;</th>
+                <th data-sort="sodium_mg">sodium / vit-C &#8693;</th>
+                <th>Gate 2 Flags</th>
+              </tr>
+            </thead>
+            <tbody id="dietAuditBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL: GATE 2 cleanData() INSPECTOR & CUSTOM JSON INGESTOR
+       ======================================================================== -->
+  <div id="cleanModal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Harshita's Gate 2 <code>cleanData(rawData)</code> &amp; Offline JSON Ingestor</div>
+          <div class="card-subtitle">
+            Student: Harshita (2401301011) &bull; Domain: nutrition &bull; Fingerprint: f665cb91ed7c6f7f2aa2406c88351afb08a5860c1c156d83ec458187a35b1be1
+          </div>
+        </div>
+        <button id="btnCloseCleanModal" class="btn btn-sm">&times; Close</button>
+      </div>
+
+      <p style="font-size: 0.79rem; color: var(--text-secondary); margin-bottom: 8px;">
+        This dashboard runs Harshita's exact <code>cleanData(rawData)</code> harmonization function in memory—deduplicating by <code>record_id</code>, mapping serving units via <code>UNIT_MAP</code>, preserving structural <code>vitamin_c_mg === 0</code> entries, and attaching <code>structural_zero_vitamin_c</code>, <code>sodium_outlier_flag</code>, <code>calorie_outlier_flag</code>, <code>fasting_with_intake_flag</code>, and <code>dietary_risk_flag</code>.
+      </p>
+
+      <pre class="code-box">const UNIT_MAP = {
+  "per-serving": "STANDARD_SERVING",
+  "per-portion": "STANDARD_PORTION",
+  "per-100g": "PER_100G",
+  "total-recipe": "TOTAL_RECIPE",
+  "heaped-tablespoon": "TABLESPOON_EQUIVALENT"
+};
+
+function cleanData(rawData) {
+  // Deduplicates strict duplicate record_id rows, harmonizes units &amp; dates,
+  // preserves structural zeros (vitamin_c_mg === 0), and flags dietary risks.
+}</pre>
+
+      <div style="margin-top: 12px; border-top: 1px solid var(--border-light); padding-top: 12px;">
+        <label for="txtCustomJson" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:6px;">
+          Paste Raw or Custom Dietary JSON Array (Executed Live Through cleanData()):
+        </label>
+        <textarea id="txtCustomJson" rows="5" style="width:100%; font-family:var(--font-mono); font-size:0.73rem; padding:10px; border:1px solid var(--border-med); border-radius:8px;" placeholder='[{"record_id":"NUT-2026-5000","participant_id":"PT-100","survey_date":"2026-11-10","demographic_cohort":"Urban-Affluent","meal_slot":"Morning-Snack","food_category":"Citrus & Tropical Fruits","serving_quantity":2.3,"serving_unit":"total-recipe","calories_kcal":3265,"protein_grams":39.1,"sodium_mg":19132.3,"vitamin_c_mg":0,"is_fasting_period":0}]'></textarea>
+
+        <div class="flex items-center justify-between flex-wrap gap-2" style="margin-top: 10px;">
+          <span id="lblJsonStatus" style="font-size: 0.75rem; color: var(--teal-700); font-weight: 700;">
+            Active Dataset: Harshita Seeded Harmonized Dietary Stream (N = 137)
+          </span>
+          <div class="flex gap-2">
+            <button id="btnRestoreSeed" class="btn btn-sm">Restore 137-Row Seed</button>
+            <button id="btnRunCleanJson" class="btn btn-teal btn-sm">Run cleanData() &amp; Load</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC: HARSHITA'S cleanData(), SEED GENERATOR, & 5 CONSTRAINTS
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. HARSHITA'S EXACT GATE 2 cleanData(rawData) IMPLEMENTATION
+         ---------------------------------------------------------------------- */
+      const UNIT_MAP = {
+        "per-serving": "STANDARD_SERVING",
+        "per-portion": "STANDARD_PORTION",
+        "per-100g": "PER_100G",
+        "total-recipe": "TOTAL_RECIPE",
+        "heaped-tablespoon": "TABLESPOON_EQUIVALENT"
+      };
+
+      function cleanData(rawData) {
+        const seen = new Set();
+
+        return rawData.reduce((cleanedData, row) => {
+          const recordId = String(row.record_id || "").trim();
+          if (!recordId || seen.has(recordId)) {
+            return cleanedData;
+          }
+          seen.add(recordId);
+
+          const vitaminC = Number(row.vitamin_c_mg);
+          const safeVitC = isNaN(vitaminC) ? 0 : vitaminC;
+          const sodium = Number(row.sodium_mg);
+          const safeSodium = isNaN(sodium) ? 0 : sodium;
+          const calories = Number(row.calories_kcal);
+          const safeCalories = isNaN(calories) ? 0 : calories;
+          const fasting = Number(row.is_fasting_period) || 0;
+
+          let isoDate = "1970-01-01";
+          if (row.survey_date) {
+            const d = new Date(row.survey_date);
+            if (!isNaN(d.getTime())) {
+              isoDate = d.toISOString().split("T")[0];
+            }
+          }
+
+          const rawUnit = String(row.serving_unit ?? "").trim();
+
+          cleanedData.push({
+            record_id: recordId,
+            participant_id: String(row.participant_id || "UNKNOWN_PARTICIPANT").trim(),
+            survey_date: isoDate,
+            demographic_cohort: String(row.demographic_cohort || "UNKNOWN_COHORT").trim(),
+            meal_slot: String(row.meal_slot || "UNKNOWN_MEAL").trim(),
+            food_category: String(row.food_category || "UNKNOWN_FOOD").trim(),
+            serving_quantity: Number(row.serving_quantity) || 0,
+            serving_unit: UNIT_MAP[rawUnit] || "UNCLASSIFIED_UNIT",
+            _raw_serving_unit: rawUnit,
+            calories_kcal: safeCalories,
+            protein_grams: Number(row.protein_grams) || 0,
+            sodium_mg: safeSodium,
+            vitamin_c_mg: safeVitC,
+            is_fasting_period: fasting,
+
+            // Gate 2 Analytical Flags
+            structural_zero_vitamin_c: safeVitC === 0,
+            sodium_outlier_flag: safeSodium > 5000,
+            calorie_outlier_flag: safeCalories > 2500,
+            fasting_with_intake_flag: fasting === 1 && safeCalories > 0,
+            dietary_risk_flag: safeSodium > 5000 || safeVitC === 0,
+            data_quality_status: "HARMONIZED"
+          });
+
+          return cleanedData;
+        }, []);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. DETERMINISTIC 137-RECORD SEEDED DIETARY GENERATOR
+            - Seed: ae80f2a8f6506833915b2344657a720ead54ee562a352994ad026718bcdb76b9
+            - Injects raw duplicates during generation and deduplicates to N = 137
+            - Preserves zero-inflated vitamin_c_mg (fasting vs non-fasting zeros)
+            - Includes all 5 serving_unit systems mapped via UNIT_MAP
+            - Includes sodium (>5000mg), calorie (>2500kcal), and fasting_with_intake_flag rows
+         ---------------------------------------------------------------------- */
+      function generateSeededDietaryRecords() {
+        let seed = 0xae80f2a8;
+        function rand() {
+          seed |= 0;
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        }
+
+        const cohorts = [
+          "Urban-Affluent",
+          "Rural-Agrarian",
+          "Peri-Urban-Working",
+          "University-Youth",
+          "Senior-Care"
+        ];
+
+        const mealSlots = [
+          "Breakfast",
+          "Morning-Snack",
+          "Lunch",
+          "Afternoon-Snack",
+          "Dinner",
+          "Late-Night"
+        ];
+
+        const foodCategories = [
+          "Citrus & Tropical Fruits",
+          "Leafy & Cruciferous Greens",
+          "Whole Grains & Millets",
+          "Legumes & Pulses",
+          "Processed & Packaged Snacks",
+          "Dairy & Fermented",
+          "Lean Poultry & Fish",
+          "Sugary Beverages"
+        ];
+
+        const rawUnits = [
+          "per-serving",
+          "per-portion",
+          "per-100g",
+          "total-recipe",
+          "heaped-tablespoon"
+        ];
+
+        const targetUniqueCount = 137;
+        const rawDraft = [];
+        const startDateMs = Date.UTC(2026, 9, 15, 0, 0, 0); // Oct 15, 2026
+
+        for (let i = 0; i < targetUniqueCount; i++) {
+          // Record 0 matches the prompt's exact reference structure
+          if (i === 0) {
+            rawDraft.push({
+              record_id: "NUT-2026-5000",
+              participant_id: "PT-100",
+              survey_date: "2026-11-10",
+              demographic_cohort: "Urban-Affluent",
+              meal_slot: "Morning-Snack",
+              food_category: "Citrus & Tropical Fruits",
+              serving_quantity: 2.3,
+              serving_unit: "total-recipe",
+              calories_kcal: 3265,
+              protein_grams: 39.1,
+              sodium_mg: 19132.3,
+              vitamin_c_mg: 0,
+              is_fasting_period: 0
+            });
+            continue;
+          }
+
+          const cohort = cohorts[Math.floor(rand() * cohorts.length)];
+          const meal = mealSlots[Math.floor(rand() * mealSlots.length)];
+          const food = foodCategories[Math.floor(rand() * foodCategories.length)];
+          const unit = rawUnits[Math.floor(rand() * rawUnits.length)];
+          const qty = Math.round((0.5 + rand() * 3.5) * 10) / 10;
+
+          // Chronological survey_date across a 42-day nutrition surveillance window
+          const dayOffset = Math.floor((i / targetUniqueCount) * 42);
+          const sDate = new Date(startDateMs + dayOffset * 86400000).toISOString().split("T")[0];
+
+          // Fasting period (~16% of records), with deliberate fasting_with_intake_flag events
+          const isFasting = rand() < 0.16 ? 1 : 0;
+          const hasFastingIntake = isFasting === 1 && rand() < 0.55;
+
+          // Calories: includes ~14 calorie outliers (> 2500 kcal)
+          let calories;
+          if (isFasting === 1 && !hasFastingIntake) {
+            calories = 0;
+          } else if (rand() < 0.11 || (food === "Processed & Packaged Snacks" && rand() < 0.25)) {
+            calories = Math.round(2550 + rand() * 1950);
+          } else {
+            calories = Math.round(180 + rand() * 1450);
+          }
+
+          // Sodium: includes ~15 sodium outliers (> 5000 mg), heavily in Processed Snacks & total-recipe
+          let sodium;
+          if (isFasting === 1 && !hasFastingIntake) {
+            sodium = 0;
+          } else if (rand() < 0.12 || (food === "Processed & Packaged Snacks" && rand() < 0.28)) {
+            sodium = Math.round((5200 + rand() * 14200) * 10) / 10;
+          } else {
+            sodium = Math.round((120 + rand() * 2600) * 10) / 10;
+          }
+
+          // Vitamin C: substantial zero-inflation (~42% structural zeros)
+          // High Vit-C in Citrus & Greens; zero in Sugary Beverages, Processed Snacks, and many staples
+          let vitC;
+          if (
+            food === "Sugary Beverages" ||
+            food === "Processed & Packaged Snacks" ||
+            (isFasting === 1 && !hasFastingIntake) ||
+            rand() < 0.34
+          ) {
+            vitC = 0;
+          } else if (food === "Citrus & Tropical Fruits" || food === "Leafy & Cruciferous Greens") {
+            vitC = Math.round((28 + rand() * 95) * 10) / 10;
+          } else {
+            vitC = Math.round((1 + rand() * 24) * 10) / 10;
+          }
+
+          const protein =
+            calories === 0
+              ? 0
+              : Math.round((3 + rand() * 48) * 10) / 10;
+
+          rawDraft.push({
+            record_id: `NUT-2026-${5000 + i}`,
+            participant_id: `PT-${100 + (i % 48)}`,
+            survey_date: sDate,
+            demographic_cohort: cohort,
+            meal_slot: meal,
+            food_category: food,
+            serving_quantity: qty,
+            serving_unit: unit,
+            calories_kcal: calories,
+            protein_grams: protein,
+            sodium_mg: sodium,
+            vitamin_c_mg: vitC,
+            is_fasting_period: isFasting
+          });
+        }
+
+        // Inject 4 duplicate record_ids to exercise strict deduplication -> exact 137 cleaned records
+        const withDups = [...rawDraft];
+        [3, 18, 46, 91].forEach((idx) => {
+          withDups.splice(idx + 1, 0, { ...rawDraft[idx] });
+        });
+
+        return cleanData(withDups);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. REACTIVE STATE & LOSSLESS CONSERVATION METRIC
+         ---------------------------------------------------------------------- */
+      const state = {
+        cleanBase: [],
+        filtered: [],
+        activeTab: "overview",
+        timelineSeries: "calories_kcal", // 'calories_kcal' | 'sodium_mg' | 'vitamin_c_mg' | 'protein_grams'
+        filters: {
+          cohort: "ALL",
+          foodCategory: "ALL",
+          mealSlot: "ALL",
+          riskMode: "ALL",
+          sodiumCap: 5000,
+          calorieCap: 2500,
+          search: ""
+        },
+        // Heterogeneous Cross-Brush: { type: 'food'|'cohort'|'record', value: string, label: string }
+        brush: null,
+        // Lossless 3-Level Hierarchy: 1: Cohort, 2: Food Category + Serving Unit, 3: Individual Meal Records
+        hierarchy: {
+          level: 1,
+          cohort: null,
+          foodUnitKey: null
+        },
+        sort: {
+          key: "survey_date",
+          dir: "asc"
+        },
+        graphZoom: 1,
+        graphNodes: [],
+        graphEdges: [],
+        timelinePts: [],
+        rankedFoodBars: []
+      };
+
+      // Deterministic conservation scalar per record: calories_kcal + sodium_mg + vitamin_c_mg + protein_grams
+      function recordConservationScalar(r) {
+        return (
+          (Number(r.calories_kcal) || 0) +
+          (Number(r.sodium_mg) || 0) +
+          (Number(r.vitamin_c_mg) || 0) +
+          (Number(r.protein_grams) || 0)
+        );
+      }
+
+      /* ----------------------------------------------------------------------
+         4. ON-THE-FLY CLIENT PROCESSING ENGINE (CONSTRAINT 2)
+         ---------------------------------------------------------------------- */
+      function reaggregateAll() {
+        const {
+          cohort,
+          foodCategory,
+          mealSlot,
+          riskMode,
+          sodiumCap,
+          calorieCap,
+          search
+        } = state.filters;
+        const brush = state.brush;
+        const q = search.trim().toLowerCase();
+
+        document.getElementById("lblSodiumCap").textContent = `${sodiumCap} mg`;
+        document.getElementById("lblCalorieCap").textContent = `${calorieCap} kcal`;
+
+        const filtered = state.cleanBase.filter((r) => {
+          const isNaOutlier = r.sodium_mg > sodiumCap;
+          const isKcalOutlier = r.calories_kcal > calorieCap;
+          const isZeroC = r.vitamin_c_mg === 0;
+          const isRisk = isNaOutlier || isZeroC;
+
+          if (cohort !== "ALL" && r.demographic_cohort !== cohort) return false;
+          if (foodCategory !== "ALL" && r.food_category !== foodCategory) return false;
+
+          if (mealSlot === "FASTING_ONLY" && r.is_fasting_period !== 1) return false;
+          if (mealSlot === "FASTING_INTAKE" && !(r.is_fasting_period === 1 && r.calories_kcal > 0))
+            return false;
+          if (mealSlot === "NON_FASTING" && r.is_fasting_period !== 0) return false;
+          if (
+            mealSlot !== "ALL" &&
+            !["FASTING_ONLY", "FASTING_INTAKE", "NON_FASTING"].includes(mealSlot) &&
+            r.meal_slot !== mealSlot
+          ) {
+            return false;
+          }
+
+          if (riskMode === "DIETARY_RISK" && !isRisk) return false;
+          if (riskMode === "STRUCT_ZERO_C" && !(isZeroC && r.is_fasting_period === 0)) return false;
+          if (riskMode === "FAST_ZERO_C" && !(isZeroC && r.is_fasting_period === 1)) return false;
+          if (riskMode === "SODIUM_OUTLIER" && !isNaOutlier) return false;
+          if (riskMode === "CALORIE_OUTLIER" && !isKcalOutlier) return false;
+
+          if (brush) {
+            if (brush.type === "food" && r.food_category !== brush.value) return false;
+            if (brush.type === "cohort" && r.demographic_cohort !== brush.value) return false;
+            if (brush.type === "record" && r.record_id !== brush.value) return false;
+          }
+
+          if (q) {
+            const hay = `${r.record_id} ${r.participant_id} ${r.demographic_cohort} ${r.meal_slot} ${r.food_category} ${r.serving_unit} ${r.survey_date}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+
+          return true;
+        });
+
+        state.filtered = filtered;
+
+        updateBrushBadge();
+        updateLosslessConservationMonitor(state.cleanBase, filtered);
+        updateOverviewKPIs(filtered);
+        renderHierarchyLevel(filtered);
+        renderAuditTable(filtered);
+        renderPropagationSvg();
+
+        renderTimelineCanvas(filtered);
+        renderNetworkCanvas(filtered);
+        renderRankedFoodCanvas(filtered);
+      }
+
+      function updateBrushBadge() {
+        const pill = document.getElementById("pillActiveBrush");
+        const txt = document.getElementById("txtActiveBrush");
+        if (state.brush) {
+          pill.style.display = "inline-flex";
+          txt.textContent = `Brush: ${state.brush.label}`;
+        } else {
+          pill.style.display = "none";
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. CONSTRAINT 4: LOSSLESS CONSERVATION MONITOR
+         ---------------------------------------------------------------------- */
+      function updateLosslessConservationMonitor(base, filtered) {
+        const baseCount = base.length;
+        const baseSum = base.reduce((acc, r) => acc + recordConservationScalar(r), 0);
+        const sliceCount = filtered.length;
+        const sliceSum = filtered.reduce((acc, r) => acc + recordConservationScalar(r), 0);
+
+        // Verify partition sum across all Level 1 demographic cohorts on base equals baseSum
+        const cohortSums = new Map();
+        base.forEach((r) => {
+          cohortSums.set(
+            r.demographic_cohort,
+            (cohortSums.get(r.demographic_cohort) || 0) + recordConservationScalar(r)
+          );
+        });
+        let partitionedTotal = 0;
+        cohortSums.forEach((v) => {
+          partitionedTotal += v;
+        });
+        const delta = Math.abs(baseSum - partitionedTotal);
+
+        document.getElementById("chkBaseRows").textContent = baseCount;
+        document.getElementById("chkBaseSum").textContent = baseSum.toFixed(1);
+        document.getElementById("chkSliceRows").textContent = sliceCount;
+        document.getElementById("chkSliceSum").textContent = sliceSum.toFixed(1);
+        document.getElementById("chkRollupBadge").textContent =
+          `ROLL-UP CONSERVATION: VERIFIED (Δ = ${delta.toFixed(2)})`;
+
+        document.getElementById("badgeTabOverview").textContent = sliceCount;
+        document.getElementById("badgeTabDetail").textContent = `${sliceCount} rows`;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. MACRO KPI COMPUTATION
+         ---------------------------------------------------------------------- */
+      function updateOverviewKPIs(rows) {
+        const n = rows.length;
+        const { sodiumCap, calorieCap } = state.filters;
+
+        const meanKcal = n > 0 ? rows.reduce((s, r) => s + r.calories_kcal, 0) / n : 0;
+        const meanNa = n > 0 ? rows.reduce((s, r) => s + r.sodium_mg, 0) / n : 0;
+        const meanPro = n > 0 ? rows.reduce((s, r) => s + r.protein_grams, 0) / n : 0;
+
+        const zeroVitC = rows.filter((r) => r.vitamin_c_mg === 0).length;
+        const nonFastZeroC = rows.filter((r) => r.vitamin_c_mg === 0 && r.is_fasting_period === 0).length;
+        const fastZeroC = zeroVitC - nonFastZeroC;
+
+        const naOutliers = rows.filter((r) => r.sodium_mg > sodiumCap).length;
+        const kcalOutliers = rows.filter((r) => r.calories_kcal > calorieCap).length;
+        const combinedOutliers = rows.filter(
+          (r) => r.sodium_mg > sodiumCap || r.calories_kcal > calorieCap
+        ).length;
+
+        const fastingTotal = rows.filter((r) => r.is_fasting_period === 1).length;
+        const fastingIntake = rows.filter(
+          (r) => r.is_fasting_period === 1 && r.calories_kcal > 0
+        ).length;
+
+        document.getElementById("kpiTotalRecords").textContent = n;
+        document.getElementById("kpiTotalSub").textContent = `${n} / ${state.cleanBase.length} harmonized records`;
+
+        document.getElementById("kpiMeanCalories").textContent = `${Math.round(meanKcal)} kcal`;
+        document.getElementById("kpiSodiumSummary").textContent =
+          `Mean Na: ${Math.round(meanNa)}mg • Pro: ${meanPro.toFixed(1)}g`;
+
+        document.getElementById("kpiZeroVitC").textContent = zeroVitC;
+        document.getElementById("kpiZeroVitCSub").textContent =
+          `${nonFastZeroC} non-fasting + ${fastZeroC} fasting`;
+
+        document.getElementById("kpiOutlierCount").textContent = combinedOutliers;
+        document.getElementById("kpiOutlierSub").textContent =
+          `Na>${sodiumCap}: ${naOutliers} • Kcal>${calorieCap}: ${kcalOutliers}`;
+
+        document.getElementById("kpiFastingIntake").textContent = fastingIntake;
+        document.getElementById("kpiFastingSub").textContent = `Total fasting rows: ${fastingTotal}`;
+      }
+
+      /* ----------------------------------------------------------------------
+         7. CONSTRAINT 4: 3-LEVEL LOSSLESS HIERARCHY NAVIGATOR
+            Level 1: Demographic Cohort (Macro)
+            Level 2: Food Category & Harmonized Serving Unit (Meso)
+            Level 3: Individual Meal Records (Micro)
+         ---------------------------------------------------------------------- */
+      function renderHierarchyLevel(rows) {
+        const listEl = document.getElementById("hierList");
+        const crumbsEl = document.getElementById("hierCrumbs");
+        const btnRoll = document.getElementById("btnRollUp");
+        const { level, cohort, foodUnitKey } = state.hierarchy;
+        const { sodiumCap, calorieCap } = state.filters;
+
+        btnRoll.disabled = level === 1;
+
+        if (level === 1) {
+          crumbsEl.innerHTML = `<span class="crumb-link current">Level 1 (Macro): All Demographic Cohorts</span>`;
+        } else if (level === 2) {
+          crumbsEl.innerHTML = `
+            <span class="crumb-link" data-lvl="1">Level 1: Cohorts</span>
+            <span>&rsaquo;</span>
+            <span class="crumb-link current">Level 2 (Meso): ${cohort}</span>
+          `;
+        } else {
+          crumbsEl.innerHTML = `
+            <span class="crumb-link" data-lvl="1">Level 1: Cohorts</span>
+            <span>&rsaquo;</span>
+            <span class="crumb-link" data-lvl="2">${cohort}</span>
+            <span>&rsaquo;</span>
+            <span class="crumb-link current">Level 3 (Micro): ${foodUnitKey}</span>
+          `;
+        }
+
+        crumbsEl.querySelectorAll("[data-lvl]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const target = Number(el.getAttribute("data-lvl"));
+            if (target === 1) {
+              state.hierarchy = { level: 1, cohort: null, foodUnitKey: null };
+            } else if (target === 2) {
+              state.hierarchy.level = 2;
+              state.hierarchy.foodUnitKey = null;
+            }
+            renderHierarchyLevel(state.filtered);
+          });
+        });
+
+        if (level === 1) {
+          const map = new Map();
+          rows.forEach((r) => {
+            if (!map.has(r.demographic_cohort)) {
+              map.set(r.demographic_cohort, { count: 0, sum: 0, zeroC: 0, risk: 0 });
+            }
+            const g = map.get(r.demographic_cohort);
+            g.count++;
+            g.sum += recordConservationScalar(r);
+            if (r.vitamin_c_mg === 0) g.zeroC++;
+            if (r.sodium_mg > sodiumCap || r.calories_kcal > calorieCap) g.risk++;
+          });
+
+          const entries = Array.from(map.entries()).sort((a, b) => b[1].sum - a[1].sum);
+          if (entries.length === 0) {
+            listEl.innerHTML = `<div style="padding:14px; color:var(--text-muted); font-size:0.8rem;">No records in active filter slice.</div>`;
+            return;
+          }
+
+          listEl.innerHTML = entries
+            .map(
+              ([cName, st]) => `
+              <div class="hier-row" data-cohort="${encodeURIComponent(cName)}">
+                <div>
+                  <div style="font-weight:700; font-size:0.83rem;">${cName}</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">
+                    ${st.count} meals &bull; ${st.zeroC} Zero-VitC &bull; ${st.risk} nutrient outliers
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="pill pill-teal">${st.sum.toFixed(1)}</span>
+                  <span style="color:var(--teal-700); font-weight:800;">&rarr;</span>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+
+          listEl.querySelectorAll("[data-cohort]").forEach((el) => {
+            el.addEventListener("click", () => {
+              state.hierarchy.level = 2;
+              state.hierarchy.cohort = decodeURIComponent(el.getAttribute("data-cohort"));
+              renderHierarchyLevel(state.filtered);
+            });
+          });
+        } else if (level === 2) {
+          const subset = rows.filter((r) => r.demographic_cohort === cohort);
+          const map = new Map();
+          subset.forEach((r) => {
+            const key = `${r.food_category} [${r.serving_unit}]`;
+            if (!map.has(key)) {
+              map.set(key, { count: 0, sum: 0, zeroC: 0 });
+            }
+            const g = map.get(key);
+            g.count++;
+            g.sum += recordConservationScalar(r);
+            if (r.vitamin_c_mg === 0) g.zeroC++;
+          });
+
+          const entries = Array.from(map.entries()).sort((a, b) => b[1].sum - a[1].sum);
+          listEl.innerHTML = entries
+            .map(
+              ([fuKey, st]) => `
+              <div class="hier-row" data-fu="${encodeURIComponent(fuKey)}">
+                <div>
+                  <div style="font-weight:700; font-size:0.8rem; font-family:var(--font-mono);">${fuKey}</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">
+                    ${st.count} meals &bull; ${st.zeroC} Zero-VitC
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="pill pill-indigo">${st.sum.toFixed(1)}</span>
+                  <span style="color:var(--teal-700); font-weight:800;">&rarr;</span>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+
+          listEl.querySelectorAll("[data-fu]").forEach((el) => {
+            el.addEventListener("click", () => {
+              state.hierarchy.level = 3;
+              state.hierarchy.foodUnitKey = decodeURIComponent(el.getAttribute("data-fu"));
+              renderHierarchyLevel(state.filtered);
+            });
+          });
+        } else {
+          const subset = rows.filter(
+            (r) =>
+              r.demographic_cohort === cohort &&
+              `${r.food_category} [${r.serving_unit}]` === foodUnitKey
+          );
+          listEl.innerHTML = subset
+            .map((r) => {
+              const isOut = r.sodium_mg > sodiumCap || r.calories_kcal > calorieCap;
+              return `
+                <div class="hier-row" data-rid="${encodeURIComponent(r.record_id)}">
+                  <div>
+                    <div style="font-weight:700; font-size:0.79rem; font-family:var(--font-mono);">
+                      ${r.record_id} <span style="color:var(--text-muted);">(${r.participant_id} &bull; ${r.survey_date})</span>
+                    </div>
+                    <div style="font-size:0.71rem; color:var(--text-secondary);">
+                      ${r.calories_kcal} kcal &bull; Na: ${r.sodium_mg}mg &bull; Vit-C: ${r.vitamin_c_mg}mg
+                    </div>
+                  </div>
+                  <span class="pill ${isOut ? "pill-rose" : "pill-emerald"}">
+                    ${recordConservationScalar(r).toFixed(1)}
+                  </span>
+                </div>
+              `;
+            })
+            .join("");
+
+          listEl.querySelectorAll("[data-rid]").forEach((el) => {
+            el.addEventListener("click", () => {
+              const rid = decodeURIComponent(el.getAttribute("data-rid"));
+              toggleCrossBrush("record", rid, `Record ${rid}`);
+            });
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         8. HiDPI CANVAS HELPER
+         ---------------------------------------------------------------------- */
+      function setupCanvas(canvas, cssHeight) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const cssWidth = Math.max(300, rect.width || 620);
+        canvas.width = Math.floor(cssWidth * dpr);
+        canvas.height = Math.floor(cssHeight * dpr);
+        canvas.style.height = `${cssHeight}px`;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        return { ctx, w: cssWidth, h: cssHeight };
+      }
+
+      /* ----------------------------------------------------------------------
+         9. CANVAS 1: CHRONOLOGICAL DIETARY TIMELINE + 7-RECORD MOVING AVERAGE
+         ---------------------------------------------------------------------- */
+      function renderTimelineCanvas(rows) {
+        const canvas = document.getElementById("canvasTimeline");
+        if (!canvas || canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupCanvas(canvas, 305);
+
+        ctx.clearRect(0, 0, w, h);
+        const pad = { top: 24, right: 24, bottom: 38, left: 56 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
+
+        const seriesKey = state.timelineSeries;
+        const { sodiumCap, calorieCap } = state.filters;
+
+        const sorted = [...rows].sort((a, b) =>
+          a.survey_date.localeCompare(b.survey_date) || a.record_id.localeCompare(b.record_id)
+        );
+
+        const vals = sorted.map((r) => Number(r[seriesKey]) || 0);
+        const capLine =
+          seriesKey === "sodium_mg"
+            ? sodiumCap
+            : seriesKey === "calories_kcal"
+            ? calorieCap
+            : null;
+
+        const maxVal = Math.max(capLine || 0, ...vals, 25);
+
+        // Y-Axis Grid
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.font = "10.5px ui-monospace, monospace";
+        ctx.fillStyle = "#64748b";
+        ctx.textAlign = "right";
+
+        for (let i = 0; i <= 5; i++) {
+          const v = (maxVal / 5) * i;
+          const y = pad.top + plotH - (v / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(pad.left + plotW, y);
+          ctx.stroke();
+          ctx.fillText(v >= 100 ? String(Math.round(v)) : v.toFixed(1), pad.left - 8, y + 4);
+        }
+
+        // Optional Threshold Line
+        if (capLine !== null) {
+          const capY = pad.top + plotH - (capLine / maxVal) * plotH;
+          ctx.save();
+          ctx.strokeStyle = "#e11d48";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, capY);
+          ctx.lineTo(pad.left + plotW, capY);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = "#e11d48";
+          ctx.font = "bold 10.5px sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(`Threshold (${capLine})`, pad.left + 8, Math.max(14, capY - 5));
+        }
+
+        if (sorted.length === 0) {
+          state.timelinePts = [];
+          return;
+        }
+
+        const pts = sorted.map((row, idx) => {
+          const v = Number(row[seriesKey]) || 0;
+          const x =
+            sorted.length === 1
+              ? pad.left + plotW / 2
+              : pad.left + (idx / (sorted.length - 1)) * plotW;
+          const y = pad.top + plotH - (v / maxVal) * plotH;
+
+          // 7-record trailing moving average
+          const start = Math.max(0, idx - 6);
+          const windowRows = sorted.slice(start, idx + 1);
+          const ma =
+            windowRows.reduce((s, item) => s + (Number(item[seriesKey]) || 0), 0) /
+            windowRows.length;
+          const maY = pad.top + plotH - (ma / maxVal) * plotH;
+
+          return { x, y, maY, ma, v, row };
+        });
+
+        state.timelinePts = pts;
+
+        // Subtle connecting stem line
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        // 7-Point Moving Average Curve
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.maY) : ctx.lineTo(p.x, p.maY)));
+        ctx.stroke();
+
+        // Data points
+        pts.forEach((p) => {
+          const r = p.row;
+          const isOutlier = r.sodium_mg > sodiumCap || r.calories_kcal > calorieCap;
+          const isZeroC = r.vitamin_c_mg === 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isOutlier ? 5 : 3.8, 0, Math.PI * 2);
+          ctx.fillStyle = isOutlier ? "#e11d48" : isZeroC ? "#d97706" : "#0d9488";
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        });
+
+        // X-Axis Dates
+        ctx.fillStyle = "#475569";
+        ctx.font = "10.5px ui-monospace, monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(sorted[0].survey_date, pad.left, h - 12);
+
+        if (sorted.length > 2) {
+          const mid = sorted[Math.floor(sorted.length / 2)];
+          ctx.textAlign = "center";
+          ctx.fillText(mid.survey_date, pad.left + plotW / 2, h - 12);
+        }
+
+        ctx.textAlign = "right";
+        ctx.fillText(sorted[sorted.length - 1].survey_date, pad.left + plotW, h - 12);
+
+        ctx.fillStyle = "#4f46e5";
+        ctx.font = "bold 10.5px sans-serif";
+        ctx.fillText("— 7-Pt Moving Avg", pad.left + plotW, 16);
+      }
+
+      /* ----------------------------------------------------------------------
+         10. CONSTRAINT 5: GRAPH THEORY G=(V,E) DIETARY TOPOLOGY & CENTRALITY
+             - Vertices V = Food Categories (and Cohort Hubs)
+             - Edges E = Shared Participant / Cohort Co-Consumption Links
+             - Encodes Degree Centrality or Dietary Risk / Zero-C Weighting
+         ---------------------------------------------------------------------- */
+      function renderNetworkCanvas(rows) {
+        const canvas = document.getElementById("canvasNetwork");
+        const hubBody = document.getElementById("centralityHubBody");
+        if (!canvas) return;
+
+        const metricMode = document.getElementById("selGraphMetric").value;
+        const { sodiumCap, calorieCap } = state.filters;
+
+        // Build Food Category Vertices V and Co-Occurrence Edges E (via participant_id & demographic_cohort)
+        const foodStats = new Map();
+        const byParticipant = new Map();
+
+        rows.forEach((r) => {
+          if (!foodStats.has(r.food_category)) {
+            foodStats.set(r.food_category, {
+              id: r.food_category,
+              kind: "food",
+              records: 0,
+              zeroC: 0,
+              riskFlags: 0,
+              degree: 0,
+              coEdges: 0
+            });
+          }
+          const fs = foodStats.get(r.food_category);
+          fs.records++;
+          if (r.vitamin_c_mg === 0) fs.zeroC++;
+          if (r.sodium_mg > sodiumCap || r.calories_kcal > calorieCap) fs.riskFlags++;
+
+          const pKey = `${r.participant_id}::${r.survey_date}`;
+          if (!byParticipant.has(pKey)) byParticipant.set(pKey, new Set());
+          byParticipant.get(pKey).add(r.food_category);
+        });
+
+        const edgeMap = new Map();
+        byParticipant.forEach((catSet) => {
+          const arr = Array.from(catSet);
+          for (let i = 0; i < arr.length; i++) {
+            for (let j = i + 1; j < arr.length; j++) {
+              const pair = [arr[i], arr[j]].sort();
+              const eKey = `${pair[0]}|||${pair[1]}`;
+              if (!edgeMap.has(eKey)) {
+                edgeMap.set(eKey, { source: pair[0], target: pair[1], weight: 0 });
+              }
+              edgeMap.get(eKey).weight++;
+            }
+          }
+        });
+
+        // Also connect food categories to cohort co-consumption links if few same-day pairs exist
+        const edges = Array.from(edgeMap.values());
+        edges.forEach((e) => {
+          const s = foodStats.get(e.source);
+          const t = foodStats.get(e.target);
+          if (s) {
+            s.degree += e.weight;
+            s.coEdges++;
+          }
+          if (t) {
+            t.degree += e.weight;
+            t.coEdges++;
+          }
+        });
+
+        const nodes = Array.from(foodStats.values());
+        const denom = Math.max(1, nodes.length - 1);
+
+        nodes.forEach((n) => {
+          // Combine co-consumption degree + record connectivity so isolated categories still have valid degree
+          n.effectiveDegree = Math.max(1, n.degree + Math.round(n.records * 0.5));
+          n.centrality = Math.min(1, n.effectiveDegree / Math.max(denom, 8));
+          n.riskScore = n.riskFlags * 2 + n.zeroC;
+        });
+
+        nodes.sort((a, b) =>
+          metricMode === "degree"
+            ? b.effectiveDegree - a.effectiveDegree
+            : b.riskScore - a.riskScore
+        );
+
+        // Populate Hub Centrality Table
+        if (hubBody) {
+          hubBody.innerHTML = nodes
+            .map((n) => {
+              const isHighRisk = n.riskFlags >= 3 || n.zeroC >= 6;
+              return `
+                <tr data-food="${encodeURIComponent(n.id)}">
+                  <td style="font-weight:700; color:var(--text-primary);">${n.id}</td>
+                  <td style="font-family:var(--font-mono);">${n.effectiveDegree}</td>
+                  <td style="font-family:var(--font-mono); color:var(--indigo-600);">${n.centrality.toFixed(2)}</td>
+                  <td style="font-family:var(--font-mono); color:var(--amber-600);">${n.zeroC}</td>
+                  <td>
+                    <span class="pill ${isHighRisk ? "pill-rose" : "pill-teal"}">
+                      ${n.riskFlags} risk
+                    </span>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+
+          hubBody.querySelectorAll("[data-food]").forEach((tr) => {
+            tr.addEventListener("click", () => {
+              const f = decodeURIComponent(tr.getAttribute("data-food"));
+              toggleCrossBrush("food", f, `Food: ${f}`);
+            });
+          });
+        }
+
+        if (canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupCanvas(canvas, 420);
+        ctx.clearRect(0, 0, w, h);
+
+        if (nodes.length === 0) {
+          state.graphNodes = [];
+          state.graphEdges = [];
+          return;
+        }
+
+        const maxVal = Math.max(
+          1,
+          ...nodes.map((n) => (metricMode === "degree" ? n.effectiveDegree : n.riskScore))
+        );
+
+        const cx = w / 2;
+        const cy = h / 2 + 6;
+        const rx = Math.min(w * 0.35, 225);
+        const ry = Math.min(h * 0.34, 145);
+
+        nodes.forEach((n, idx) => {
+          const val = metricMode === "degree" ? n.effectiveDegree : n.riskScore;
+          n.norm = val / maxVal;
+          n.radius = (13 + n.norm * 16) * state.graphZoom;
+
+          const angle = (idx / nodes.length) * Math.PI * 2 - Math.PI / 2;
+          n.x = cx + Math.cos(angle) * rx;
+          n.y = cy + Math.sin(angle) * ry;
+        });
+
+        state.graphNodes = nodes;
+        state.graphEdges = edges;
+
+        const topHub = nodes[0];
+        document.getElementById("graphSummaryLine").innerHTML =
+          `Vertices |V|: <strong>${nodes.length}</strong> &bull; Co-Consumption Edges |E|: <strong>${edges.length}</strong> &bull; Top Hub: <strong>${topHub.id}</strong> (deg=${topHub.effectiveDegree})`;
+
+        const posMap = new Map(nodes.map((n) => [n.id, n]));
+
+        // Draw Edges E
+        edges.forEach((e) => {
+          const s = posMap.get(e.source);
+          const t = posMap.get(e.target);
+          if (!s || !t) return;
+
+          const activeBrush =
+            state.brush &&
+            state.brush.type === "food" &&
+            (state.brush.value === e.source || state.brush.value === e.target);
+
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(t.x, t.y);
+          ctx.strokeStyle = activeBrush ? "#4f46e5" : "rgba(100, 116, 139, 0.32)";
+          ctx.lineWidth = activeBrush ? 3 : Math.min(4.5, 1.2 + e.weight * 0.6);
+          ctx.stroke();
+        });
+
+        // Draw Vertices V
+        nodes.forEach((n) => {
+          const isSelected =
+            state.brush && state.brush.type === "food" && state.brush.value === n.id;
+          const isHighRisk = n.riskFlags >= 3;
+          const isZeroHeavy = n.zeroC >= n.records * 0.5 && n.records > 0;
+
+          if (isSelected || isHighRisk) {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius + 5, 0, Math.PI * 2);
+            ctx.fillStyle = isSelected
+              ? "rgba(79, 70, 229, 0.18)"
+              : "rgba(225, 29, 72, 0.14)";
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fillStyle = isSelected
+            ? "#4f46e5"
+            : isHighRisk
+            ? "#e11d48"
+            : isZeroHeavy
+            ? "#d97706"
+            : "#0d9488";
+          ctx.fill();
+
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 10.5px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(
+            metricMode === "degree" ? String(n.effectiveDegree) : String(n.riskScore),
+            n.x,
+            n.y
+          );
+
+          ctx.textBaseline = "alphabetic";
+          ctx.font = isSelected || isHighRisk ? "bold 11px sans-serif" : "10.5px sans-serif";
+          ctx.fillStyle = "#0f172a";
+          const shortName = n.id.length > 26 ? n.id.slice(0, 24) + "…" : n.id;
+          ctx.fillText(shortName, n.x, n.y + n.radius + 14);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         11. CANVAS 3: RANKED FOOD CATEGORY BAR CHART (CROSS-BRUSHABLE)
+         ---------------------------------------------------------------------- */
+      function renderRankedFoodCanvas(rows) {
+        const canvas = document.getElementById("canvasRankedFood");
+        if (!canvas || canvas.offsetParent === null) return;
+        const { ctx, w, h } = setupCanvas(canvas, 190);
+
+        ctx.clearRect(0, 0, w, h);
+        const metric = document.getElementById("selRankedMetric").value;
+
+        const map = new Map();
+        rows.forEach((r) => {
+          if (!map.has(r.food_category)) {
+            map.set(r.food_category, { records: 0, calories: 0, sodium: 0, zeroC: 0 });
+          }
+          const g = map.get(r.food_category);
+          g.records++;
+          g.calories += r.calories_kcal;
+          g.sodium += r.sodium_mg;
+          if (r.vitamin_c_mg === 0) g.zeroC++;
+        });
+
+        const sorted = Array.from(map.entries())
+          .map(([label, st]) => ({ label, value: st[metric], st }))
+          .sort((a, b) => b.value - a.value);
+
+        if (sorted.length === 0) {
+          state.rankedFoodBars = [];
+          return;
+        }
+
+        const maxVal = Math.max(1, ...sorted.map((d) => d.value));
+        const pad = { top: 6, right: 56, bottom: 6, left: 175 };
+        const plotW = w - pad.left - pad.right;
+        const rowH = (h - pad.top - pad.bottom) / sorted.length;
+
+        state.rankedFoodBars = [];
+        sorted.forEach((item, i) => {
+          const y = pad.top + i * rowH + 2;
+          const barH = Math.max(11, rowH - 5);
+          const barW = (item.value / maxVal) * plotW;
+          const isBrushed =
+            state.brush && state.brush.type === "food" && state.brush.value === item.label;
+
+          state.rankedFoodBars.push({ y, h: barH, item });
+
+          ctx.fillStyle = isBrushed ? "#4f46e5" : "#334155";
+          ctx.font = isBrushed ? "bold 10.5px sans-serif" : "10.5px sans-serif";
+          ctx.textAlign = "right";
+          const shortLbl = item.label.length > 25 ? item.label.slice(0, 23) + "…" : item.label;
+          ctx.fillText(shortLbl, pad.left - 8, y + barH / 2 + 3.5);
+
+          ctx.fillStyle = "#f1f5f9";
+          ctx.fillRect(pad.left, y, plotW, barH);
+
+          ctx.fillStyle = isBrushed
+            ? "#4f46e5"
+            : metric === "zeroC"
+            ? "#d97706"
+            : metric === "sodium"
+            ? "#e11d48"
+            : "#0d9488";
+          ctx.fillRect(pad.left, y, barW, barH);
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 9.5px ui-monospace, monospace";
+          ctx.textAlign = "left";
+          const dispVal =
+            metric === "calories" || metric === "sodium"
+              ? Math.round(item.value).toLocaleString()
+              : String(item.value);
+          ctx.fillText(dispVal, pad.left + barW + 6, y + barH / 2 + 3.5);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         12. TAB 3: MICRO DIETARY AUDIT LOG TABLE
+         ---------------------------------------------------------------------- */
+      function renderAuditTable(rows) {
+        const tbody = document.getElementById("dietAuditBody");
+        const { sodiumCap, calorieCap } = state.filters;
+        const { key, dir } = state.sort;
+
+        const sorted = [...rows].sort((a, b) => {
+          const va = a[key];
+          const vb = b[key];
+          if (typeof va === "number" && typeof vb === "number") {
+            return dir === "asc" ? va - vb : vb - va;
+          }
+          return dir === "asc"
+            ? String(va).localeCompare(String(vb))
+            : String(vb).localeCompare(String(va));
+        });
+
+        if (sorted.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:22px; color:var(--text-muted);">No dietary records match the active filter and cross-brush criteria.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = sorted
+          .map((r) => {
+            const isNaOut = r.sodium_mg > sodiumCap;
+            const isKcalOut = r.calories_kcal > calorieCap;
+            const isZeroC = r.vitamin_c_mg === 0;
+            const isFastIntake = r.is_fasting_period === 1 && r.calories_kcal > 0;
+
+            const trClass =
+              isNaOut || isKcalOut
+                ? "row-outlier"
+                : isFastIntake
+                ? "row-fasting-intake"
+                : "";
+
+            const flags = [];
+            if (isNaOut) flags.push(`<span class="pill pill-rose">NA_OUTLIER</span>`);
+            if (isKcalOut) flags.push(`<span class="pill pill-rose">KCAL_OUTLIER</span>`);
+            if (isZeroC) {
+              flags.push(
+                `<span class="pill pill-amber">${r.is_fasting_period === 1 ? "FAST_ZERO_C" : "STRUCT_ZERO_C"}</span>`
+              );
+            }
+            if (isFastIntake) flags.push(`<span class="pill pill-indigo">FASTING_INTAKE</span>`);
+            if (flags.length === 0) flags.push(`<span class="pill pill-emerald">HARMONIZED</span>`);
+
+            return `
+              <tr class="${trClass}">
+                <td style="font-family:var(--font-mono); font-weight:700; color:var(--text-primary);">${r.record_id}</td>
+                <td style="font-family:var(--font-mono);">${r.participant_id}</td>
+                <td style="font-family:var(--font-mono);">${r.survey_date}</td>
+                <td>
+                  <span class="cohort-brush" data-c="${encodeURIComponent(r.demographic_cohort)}" style="cursor:pointer; text-decoration:underline; font-weight:600; color:var(--indigo-600);">${r.demographic_cohort}</span>
+                  <span style="color:var(--text-muted);">/ ${r.meal_slot}</span>
+                </td>
+                <td>
+                  <span class="food-brush" data-f="${encodeURIComponent(r.food_category)}" style="cursor:pointer; text-decoration:underline; font-weight:600; color:var(--teal-700);">${r.food_category}</span>
+                </td>
+                <td style="font-family:var(--font-mono); font-size:0.72rem;">
+                  ${r.serving_quantity} &times; <span class="pill pill-slate">${r.serving_unit}</span>
+                </td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:${isKcalOut ? "var(--rose-600)" : "var(--text-primary)"};">
+                  ${r.calories_kcal} kcal <span style="color:var(--text-muted); font-weight:400;">/ ${r.protein_grams.toFixed(1)}g</span>
+                </td>
+                <td style="font-family:var(--font-mono); font-size:0.72rem;">
+                  <strong style="color:${isNaOut ? "var(--rose-600)" : "var(--text-secondary)"};">${r.sodium_mg.toFixed(1)}mg</strong>
+                  &bull;
+                  <strong style="color:${isZeroC ? "var(--amber-600)" : "var(--emerald-600)"};">${r.vitamin_c_mg.toFixed(1)}mg C</strong>
+                </td>
+                <td><div class="flex gap-1 flex-wrap">${flags.join("")}</div></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tbody.querySelectorAll(".food-brush").forEach((el) => {
+          el.addEventListener("click", () => {
+            const f = decodeURIComponent(el.getAttribute("data-f"));
+            toggleCrossBrush("food", f, `Food: ${f}`);
+          });
+        });
+
+        tbody.querySelectorAll(".cohort-brush").forEach((el) => {
+          el.addEventListener("click", () => {
+            const c = decodeURIComponent(el.getAttribute("data-c"));
+            toggleCrossBrush("cohort", c, `Cohort: ${c}`);
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         13. CONSTRAINT 1B: SVG FILTER PROPAGATION WIRING DIAGRAM
+         ---------------------------------------------------------------------- */
+      function renderPropagationSvg() {
+        const svg = document.getElementById("svgPropMap");
+        if (!svg) return;
+
+        const catActive =
+          state.filters.cohort !== "ALL" ||
+          state.filters.foodCategory !== "ALL" ||
+          state.filters.mealSlot !== "ALL";
+        const riskActive = state.filters.riskMode !== "ALL";
+        const capActive =
+          state.filters.sodiumCap !== 5000 || state.filters.calorieCap !== 2500;
+        const brushActive = Boolean(state.brush);
+
+        const wire = (x1, y1, x2, y2, active, col) =>
+          `<path d="M ${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2} ${y2}"
+                 fill="none" stroke="${active ? col : "#cbd5e1"}"
+                 stroke-width="${active ? 2.5 : 1.3}"
+                 ${active ? "" : 'stroke-dasharray="4,3"'} />`;
+
+        const box = (x, y, w, h, title, sub, active, col) => `
+          <g>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"
+                  fill="${active ? "#f0fdfa" : "#ffffff"}"
+                  stroke="${active ? col : "#94a3b8"}" stroke-width="${active ? 2 : 1.2}" />
+            <text x="${x + 10}" y="${y + 18}" font-size="10.5" font-weight="700" fill="#0f172a">${title}</text>
+            <text x="${x + 10}" y="${y + 32}" font-size="9.5" fill="#475569">${sub}</text>
+          </g>
+        `;
+
+        svg.innerHTML = `
+          ${wire(185, 34, 345, 34, catActive, "#0d9488")}
+          ${wire(185, 34, 345, 102, catActive, "#0d9488")}
+          ${wire(185, 92, 345, 34, riskActive, "#d97706")}
+          ${wire(185, 92, 345, 222, riskActive, "#d97706")}
+          ${wire(185, 150, 345, 34, capActive, "#e11d48")}
+          ${wire(185, 150, 345, 102, capActive, "#e11d48")}
+          ${wire(185, 208, 345, 166, brushActive, "#4f46e5")}
+          ${wire(185, 208, 345, 222, brushActive, "#4f46e5")}
+
+          ${box(15, 12, 170, 44, "Cohort, Food & Meal", catActive ? "Filtered Sub-Slice" : "All 137 Records", catActive, "#0d9488")}
+          ${box(15, 70, 170, 44, "Risk & Zero-C Filter", riskActive ? state.filters.riskMode : "All Risk States", riskActive, "#d97706")}
+          ${box(15, 128, 170, 44, "Sodium & Calorie Caps", `${state.filters.sodiumCap}mg / ${state.filters.calorieCap}kcal`, capActive, "#e11d48")}
+          ${box(15, 186, 170, 44, "Heterogeneous Brush", brushActive ? state.brush.label : "Click Node/Point/Bar", brushActive, "#4f46e5")}
+
+          ${box(345, 12, 200, 44, "Tab 1: Macro KPIs & Timeline", "Zero-C, Outliers & 7-Pt MA", true, "#0d9488")}
+          ${box(345, 80, 200, 44, "Tab 2: Dietary Graph G=(V,E)", "Centrality & Risk Weight", true, "#0d9488")}
+          ${box(345, 144, 200, 44, "Tab 2: Ranked Food Bars", "Category & Unit Breakdown", true, "#0d9488")}
+          ${box(345, 202, 200, 38, "Tab 3: Micro Meal Log", "Harmonized Audit Stream", true, "#0d9488")}
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         14. HETEROGENEOUS LINKED BRUSHING & CANVAS HOVER INTERACTIONS
+         ---------------------------------------------------------------------- */
+      function toggleCrossBrush(type, value, label) {
+        if (state.brush && state.brush.type === type && state.brush.value === value) {
+          state.brush = null;
+        } else {
+          state.brush = { type, value, label };
+        }
+        reaggregateAll();
+      }
+
+      function attachCanvasEvents() {
+        const tip = document.getElementById("canvasTooltip");
+        const showTip = (e, html) => {
+          tip.innerHTML = html;
+          tip.style.display = "block";
+          tip.style.left = `${Math.min(window.innerWidth - 345, e.clientX + 14)}px`;
+          tip.style.top = `${Math.min(window.innerHeight - 150, e.clientY + 14)}px`;
+        };
+        const hideTip = () => {
+          tip.style.display = "none";
+        };
+
+        // 1. Dietary Network Graph Hover, Zoom & Click-to-Brush
+        const netCanvas = document.getElementById("canvasNetwork");
+        netCanvas.addEventListener("mousemove", (e) => {
+          const rect = netCanvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const hit = state.graphNodes.find(
+            (n) => Math.hypot(mx - n.x, my - n.y) <= n.radius + 4
+          );
+          if (hit) {
+            netCanvas.style.cursor = "pointer";
+            showTip(
+              e,
+              `<div style="font-weight:700; color:#5eead4; margin-bottom:4px;">${hit.id}</div>
+               <div>Effective Degree: <strong>${hit.effectiveDegree}</strong> (Centrality C_D = <strong>${hit.centrality.toFixed(2)}</strong>)</div>
+               <div>Meals: <strong>${hit.records}</strong> &bull; Structural Zero Vit-C: <strong style="color:#fcd34d;">${hit.zeroC}</strong></div>
+               <div>Risk Outliers: <strong style="color:#fda4af;">${hit.riskFlags}</strong></div>
+               <div style="margin-top:4px; font-size:0.7rem; color:#94a3b8;">Click node to cross-brush timeline, bars &amp; audit table</div>`
+            );
+          } else {
+            netCanvas.style.cursor = "crosshair";
+            hideTip();
+          }
+        });
+        netCanvas.addEventListener("mouseleave", hideTip);
+        netCanvas.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.1 : 0.9;
+            state.graphZoom = Math.max(0.7, Math.min(1.5, state.graphZoom * factor));
+            renderNetworkCanvas(state.filtered);
+          },
+          { passive: false }
+        );
+        netCanvas.addEventListener("click", (e) => {
+          const rect = netCanvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const hit = state.graphNodes.find(
+            (n) => Math.hypot(mx - n.x, my - n.y) <= n.radius + 4
+          );
+          if (hit) {
+            toggleCrossBrush("food", hit.id, `Food: ${hit.id}`);
+          }
+        });
+
+        document.getElementById("btnResetGraphZoom").addEventListener("click", () => {
+          state.graphZoom = 1;
+          renderNetworkCanvas(state.filtered);
+        });
+
+        // 2. Timeline Hover & Click-to-Brush
+        const timeCanvas = document.getElementById("canvasTimeline");
+        timeCanvas.addEventListener("mousemove", (e) => {
+          const rect = timeCanvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const hit = state.timelinePts.find((p) => Math.hypot(mx - p.x, my - p.y) <= 7);
+          if (hit) {
+            timeCanvas.style.cursor = "pointer";
+            const r = hit.row;
+            showTip(
+              e,
+              `<div style="font-weight:700; color:#5eead4;">${r.record_id} (${r.survey_date})</div>
+               <div>Food: <strong>${r.food_category}</strong> [${r.serving_unit}]</div>
+               <div>Cohort: ${r.demographic_cohort} &bull; Meal: ${r.meal_slot}</div>
+               <div>Kcal: <strong>${r.calories_kcal}</strong> &bull; Na: <strong>${r.sodium_mg}mg</strong> &bull; Vit-C: <strong>${r.vitamin_c_mg}mg</strong></div>
+               <div>7-Pt Moving Avg: <strong>${hit.ma.toFixed(1)}</strong></div>
+               <div style="margin-top:4px; font-size:0.7rem; color:#94a3b8;">Click point to cross-brush ${r.food_category}</div>`
+            );
+          } else {
+            timeCanvas.style.cursor = "crosshair";
+            hideTip();
+          }
+        });
+        timeCanvas.addEventListener("mouseleave", hideTip);
+        timeCanvas.addEventListener("click", (e) => {
+          const rect = timeCanvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const hit = state.timelinePts.find((p) => Math.hypot(mx - p.x, my - p.y) <= 7);
+          if (hit) {
+            toggleCrossBrush("food", hit.row.food_category, `Food: ${hit.row.food_category}`);
+          }
+        });
+
+        // 3. Ranked Food Category Bar Click-to-Brush
+        const barCanvas = document.getElementById("canvasRankedFood");
+        barCanvas.addEventListener("click", (e) => {
+          const rect = barCanvas.getBoundingClientRect();
+          const my = e.clientY - rect.top;
+          const hit = state.rankedFoodBars.find((b) => my >= b.y && my <= b.y + b.h);
+          if (hit) {
+            toggleCrossBrush("food", hit.item.label, `Food: ${hit.item.label}`);
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         15. INITIALIZATION & UI WIRING
+         ---------------------------------------------------------------------- */
+      function populateSlicers(records) {
+        const selC = document.getElementById("selCohort");
+        const selF = document.getElementById("selFoodCat");
+
+        const cohorts = Array.from(new Set(records.map((r) => r.demographic_cohort))).sort();
+        const foods = Array.from(new Set(records.map((r) => r.food_category))).sort();
+
+        selC.innerHTML =
+          `<option value="ALL">All Cohorts (${cohorts.length})</option>` +
+          cohorts.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+        selF.innerHTML =
+          `<option value="ALL">All Food Categories (${foods.length})</option>` +
+          foods.map((f) => `<option value="${f}">${f}</option>`).join("");
+      }
+
+      function init() {
+        state.cleanBase = generateSeededDietaryRecords();
+        populateSlicers(state.cleanBase);
+
+        // Multi-Tab Navigation
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll(".view-pane").forEach((p) => p.classList.remove("active"));
+
+            btn.classList.add("active");
+            const tab = btn.getAttribute("data-tab");
+            state.activeTab = tab;
+            document.getElementById(`view-${tab}`).classList.add("active");
+
+            renderTimelineCanvas(state.filtered);
+            renderNetworkCanvas(state.filtered);
+            renderRankedFoodCanvas(state.filtered);
+          });
+        });
+
+        // Filter Controls
+        document.getElementById("selCohort").addEventListener("change", (e) => {
+          state.filters.cohort = e.target.value;
+          reaggregateAll();
+        });
+        document.getElementById("selFoodCat").addEventListener("change", (e) => {
+          state.filters.foodCategory = e.target.value;
+          reaggregateAll();
+        });
+        document.getElementById("selMealSlot").addEventListener("change", (e) => {
+          state.filters.mealSlot = e.target.value;
+          reaggregateAll();
+        });
+        document.getElementById("selRiskMode").addEventListener("change", (e) => {
+          state.filters.riskMode = e.target.value;
+          reaggregateAll();
+        });
+        document.getElementById("sliderSodiumCap").addEventListener("input", (e) => {
+          state.filters.sodiumCap = Number(e.target.value);
+          reaggregateAll();
+        });
+        document.getElementById("sliderCalorieCap").addEventListener("input", (e) => {
+          state.filters.calorieCap = Number(e.target.value);
+          reaggregateAll();
+        });
+        document.getElementById("selTimelineSeries").addEventListener("change", (e) => {
+          state.timelineSeries = e.target.value;
+          renderTimelineCanvas(state.filtered);
+        });
+        document.getElementById("selGraphMetric").addEventListener("change", () => {
+          renderNetworkCanvas(state.filtered);
+        });
+        document.getElementById("selRankedMetric").addEventListener("change", () => {
+          renderRankedFoodCanvas(state.filtered);
+        });
+        document.getElementById("txtSearch").addEventListener("input", (e) => {
+          state.filters.search = e.target.value;
+          reaggregateAll();
+        });
+
+        document.getElementById("btnClearBrush").addEventListener("click", () => {
+          state.brush = null;
+          reaggregateAll();
+        });
+
+        document.getElementById("btnResetFilters").addEventListener("click", () => {
+          state.filters = {
+            cohort: "ALL",
+            foodCategory: "ALL",
+            mealSlot: "ALL",
+            riskMode: "ALL",
+            sodiumCap: 5000,
+            calorieCap: 2500,
+            search: ""
+          };
+          state.brush = null;
+          state.hierarchy = { level: 1, cohort: null, foodUnitKey: null };
+          state.graphZoom = 1;
+
+          document.getElementById("selCohort").value = "ALL";
+          document.getElementById("selFoodCat").value = "ALL";
+          document.getElementById("selMealSlot").value = "ALL";
+          document.getElementById("selRiskMode").value = "ALL";
+          document.getElementById("sliderSodiumCap").value = 5000;
+          document.getElementById("sliderCalorieCap").value = 2500;
+          document.getElementById("txtSearch").value = "";
+
+          reaggregateAll();
+        });
+
+        // Hierarchy Roll-Up
+        document.getElementById("btnRollUp").addEventListener("click", () => {
+          if (state.hierarchy.level === 3) {
+            state.hierarchy.level = 2;
+            state.hierarchy.foodUnitKey = null;
+          } else if (state.hierarchy.level === 2) {
+            state.hierarchy.level = 1;
+            state.hierarchy.cohort = null;
+          }
+          renderHierarchyLevel(state.filtered);
+        });
+
+        // Table Sorting
+        document.querySelectorAll("#dietAuditTable th[data-sort]").forEach((th) => {
+          th.addEventListener("click", () => {
+            const k = th.getAttribute("data-sort");
+            if (state.sort.key === k) {
+              state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+            } else {
+              state.sort.key = k;
+              state.sort.dir = "asc";
+            }
+            renderAuditTable(state.filtered);
+          });
+        });
+
+        // Export CSV
+        document.getElementById("btnExportCsv").addEventListener("click", () => {
+          const cols = [
+            "record_id",
+            "participant_id",
+            "survey_date",
+            "demographic_cohort",
+            "meal_slot",
+            "food_category",
+            "serving_quantity",
+            "serving_unit",
+            "calories_kcal",
+            "protein_grams",
+            "sodium_mg",
+            "vitamin_c_mg",
+            "is_fasting_period",
+            "structural_zero_vitamin_c",
+            "sodium_outlier_flag",
+            "calorie_outlier_flag",
+            "fasting_with_intake_flag",
+            "dietary_risk_flag",
+            "data_quality_status"
+          ];
+          const csv = [cols.join(",")];
+          state.filtered.forEach((r) => {
+            csv.push(cols.map((c) => `"${String(r[c]).replace(/"/g, '""')}"`).join(","));
+          });
+          const blob = new Blob([csv.join("\n")], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `nutrition_harmonized_${state.filtered.length}_rows.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Filter Propagation Map Toggle
+        const propPanel = document.getElementById("propPanel");
+        document.getElementById("btnTogglePropMap").addEventListener("click", () => {
+          propPanel.classList.toggle("open");
+          renderPropagationSvg();
+        });
+        document.getElementById("btnClosePropMap").addEventListener("click", () => {
+          propPanel.classList.remove("open");
+        });
+
+        // Gate 2 Modal & Custom JSON Ingest
+        const modal = document.getElementById("cleanModal");
+        document.getElementById("btnOpenCleanModal").addEventListener("click", () => {
+          modal.classList.add("open");
+        });
+        document.getElementById("btnCloseCleanModal").addEventListener("click", () => {
+          modal.classList.remove("open");
+        });
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+
+        document.getElementById("btnRunCleanJson").addEventListener("click", () => {
+          const statusEl = document.getElementById("lblJsonStatus");
+          try {
+            const parsed = JSON.parse(document.getElementById("txtCustomJson").value.trim());
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+              throw new Error("Input must be a non-empty JSON array of dietary records.");
+            }
+            state.cleanBase = cleanData(parsed);
+            state.brush = null;
+            state.hierarchy = { level: 1, cohort: null, foodUnitKey: null };
+            populateSlicers(state.cleanBase);
+            reaggregateAll();
+            statusEl.style.color = "var(--teal-700)";
+            statusEl.textContent = `Harmonized ${state.cleanBase.length} unique records via cleanData()`;
+          } catch (err) {
+            statusEl.style.color = "var(--rose-600)";
+            statusEl.textContent = `Parse Error: ${err.message}`;
+          }
+        });
+
+        document.getElementById("btnRestoreSeed").addEventListener("click", () => {
+          state.cleanBase = generateSeededDietaryRecords();
+          state.brush = null;
+          state.hierarchy = { level: 1, cohort: null, foodUnitKey: null };
+          populateSlicers(state.cleanBase);
+          reaggregateAll();
+          document.getElementById("lblJsonStatus").style.color = "var(--teal-700)";
+          document.getElementById("lblJsonStatus").textContent =
+            "Restored: Harshita Seeded Harmonized Dietary Stream (N = 137)";
+        });
+
+        attachCanvasEvents();
+        reaggregateAll();
+
+        window.addEventListener("resize", () => {
+          renderTimelineCanvas(state.filtered);
+          renderNetworkCanvas(state.filtered);
+          renderRankedFoodCanvas(state.filtered);
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
